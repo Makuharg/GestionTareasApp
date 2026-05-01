@@ -1,0 +1,27 @@
+## .NET / C# gitignore
+
+# Carpetas de compilación
+bin/
+obj/
+
+# Archivos de usuario de Visual Studio
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Carpetas de Visual Studio
+.vs/
+.vscode/
+
+# Resultados de build
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Paquetes NuGet (se restauran automáticamente)
+packages/
+
+# Archivos de publicación
+publish/

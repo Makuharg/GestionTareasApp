@@ -1,0 +1,6 @@
+@GestionTareasAPI_HostAddress = http://localhost:5157
+
+GET {{GestionTareasAPI_HostAddress}}/
+Accept: application/json
+
+###

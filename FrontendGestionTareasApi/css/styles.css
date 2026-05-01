@@ -1,0 +1,550 @@
+/* ═══════════════════════════════════════════
+   VARIABLES Y RESET
+   ═══════════════════════════════════════════ */
+:root {
+  --bg-primary: #0d0d0d;
+  --bg-secondary: #141414;
+  --bg-card: #1a1a1a;
+  --bg-elevated: #222;
+  --border: #2a2a2a;
+  --border-hover: #3a3a3a;
+  --text-primary: #e8e8e8;
+  --text-secondary: #999;
+  --text-muted: #666;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-glow: rgba(245, 158, 11, 0.15);
+  --green: #22c55e;
+  --red: #ef4444;
+  --cyan: #06b6d4;
+  --purple: #a78bfa;
+  --font: 'Inter', sans-serif;
+  --transition: 0.25s ease;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: 100vh;
+}
+
+
+/* ═══════════════════════════════════════════
+   HEADER
+   ═══════════════════════════════════════════ */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+header p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.btn-nueva {
+  background: var(--accent);
+  color: var(--bg-primary);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-nueva:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+
+/* ═══════════════════════════════════════════
+   TOOLBAR — Búsqueda y Orden (NUEVO)
+   ═══════════════════════════════════════════ */
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Caja de búsqueda con ícono */
+.search-box {
+  flex: 1;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+.search-box input {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem 0.6rem 2.2rem; /* padding-left más grande para el ícono */
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Selector de orden */
+.sort-select {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 180px;
+}
+
+.sort-select:focus {
+  border-color: var(--accent);
+}
+
+.sort-select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+
+/* ═══════════════════════════════════════════
+   FILTROS CON CONTADORES (MEJORADO)
+   ═══════════════════════════════════════════ */
+.filtros {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filtro-btn:hover,
+.filtro-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* Badge contador dentro de cada filtro */
+.filtro-count {
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: var(--border);
+  color: var(--text-muted);
+  padding: 1px 6px;
+  border-radius: 10px;
+  transition: var(--transition);
+}
+
+/* Cuando el filtro está activo, el contador también cambia */
+.filtro-btn.active .filtro-count {
+  background: rgba(245, 158, 11, 0.25);
+  color: var(--accent);
+}
+
+
+/* ═══════════════════════════════════════════
+   LISTA DE TAREAS
+   ═══════════════════════════════════════════ */
+.tareas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tareas-vacia {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+
+/* ═══════════════════════════════════════════
+   TAREA CARD (MEJORADO con animaciones)
+   ═══════════════════════════════════════════ */
+.tarea-card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-left: 3px solid var(--border);
+  /* NUEVO — Animación de entrada */
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.35s ease forwards;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+/* Cada card aparece con un delay diferente */
+/* Los delays se aplican con style inline desde JS */
+
+.tarea-card:hover {
+  background: var(--bg-elevated);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Colores del borde según prioridad */
+.tarea-card.prioridad-Alta { border-left-color: var(--red); }
+.tarea-card.prioridad-Media { border-left-color: var(--accent); }
+.tarea-card.prioridad-Baja { border-left-color: var(--green); }
+
+/* Tarea completada */
+.tarea-card.completada { opacity: 0.5; }
+.tarea-card.completada:hover { opacity: 0.7; }
+.tarea-card.completada .tarea-titulo { text-decoration: line-through; }
+
+/* Contenido */
+.tarea-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tarea-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.tarea-titulo {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.tarea-descripcion {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* NUEVO — Fecha de creación */
+.tarea-fecha {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Badges */
+.badge {
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge-Alta { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+.badge-Media { background: rgba(245, 158, 11, 0.15); color: var(--accent); }
+.badge-Baja { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+
+.badge-Pendiente { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+.badge-EnProgreso { background: rgba(245, 158, 11, 0.15); color: var(--accent); }
+.badge-Completada { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+
+/* Acciones */
+.tarea-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.btn-accion {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: var(--transition);
+  opacity: 0.4;
+}
+
+.btn-accion:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.05);
+  transform: scale(1.15);
+}
+
+/* NUEVO — Botón eliminar se pone rojo al hover */
+.btn-accion.btn-eliminar:hover {
+  opacity: 1;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+
+/* ═══════════════════════════════════════════
+   MODAL (MEJORADO con animaciones)
+   ═══════════════════════════════════════════ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* NUEVO — Animación de apertura */
+.modal-overlay.visible {
+  display: flex;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  /* NUEVO — Animación de escala al abrir */
+  animation: scaleIn 0.25s ease;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.modal-cerrar {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px;
+  transition: var(--transition);
+}
+
+.modal-cerrar:hover {
+  color: var(--text-primary);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.65rem 0.8rem;
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  transition: var(--transition);
+  outline: none;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.campo textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.campo select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.campo-grupo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.btn-cancelar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-cancelar:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.btn-guardar {
+  background: var(--accent);
+  border: none;
+  color: var(--bg-primary);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-guardar:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+
+/* ═══════════════════════════════════════════
+   ANIMACIONES (NUEVO)
+   ═══════════════════════════════════════════ */
+
+/* Entrada de las cards desde abajo */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade in del overlay del modal */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Escala de apertura del modal */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 600px) {
+  body { padding: 1.2rem 1rem; }
+  header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .btn-nueva { width: 100%; text-align: center; }
+  .toolbar { flex-direction: column; }
+  .sort-select { min-width: auto; width: 100%; }
+  .tarea-card { flex-direction: column; align-items: flex-start; }
+  .tarea-acciones { align-self: flex-end; }
+  .campo-grupo { grid-template-columns: 1fr; }
+}

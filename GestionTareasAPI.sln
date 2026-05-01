@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37203.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GestionTareasAPI", "GestionTareasAPI\GestionTareasAPI.csproj", "{90FD63EF-4789-4622-81F8-A85B6C50F563}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{90FD63EF-4789-4622-81F8-A85B6C50F563}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90FD63EF-4789-4622-81F8-A85B6C50F563}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90FD63EF-4789-4622-81F8-A85B6C50F563}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90FD63EF-4789-4622-81F8-A85B6C50F563}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {630E5C0C-0A31-4815-BB34-AF2CDFE99E37}
+	EndGlobalSection
+EndGlobal
